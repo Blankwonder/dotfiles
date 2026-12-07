@@ -7,8 +7,9 @@ HISTCONTROL=ignoredups:ignorespace
 
 shopt -s histappend
 
-HISTSIZE=1000
-HISTFILESIZE=2000
+HISTSIZE=10000
+HISTFILESIZE=20000
+HISTTIMEFORMAT='%F %T  '
 
 shopt -s checkwinsize
 
@@ -39,4 +40,9 @@ fi
 
 if [ -f ~/.bash_aliases ]; then
     . ~/.bash_aliases
+fi
+
+# Machine-specific settings that are not tracked in the repository.
+if [ -f ~/.bashrc.local ]; then
+    . ~/.bashrc.local
 fi

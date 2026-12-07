@@ -1,4 +1,12 @@
-syntax on
+" A ~/.vimrc stops Vim from loading defaults.vim; load it explicitly. vim-tiny
+" (the default vi on Debian) has no +eval and skips this whole block.
+if filereadable(expand("$VIMRUNTIME/defaults.vim"))
+    unlet! skip_defaults_vim
+    source $VIMRUNTIME/defaults.vim
+endif
+if has("syntax")
+    syntax on
+endif
 set nu
 filetype indent on
 set hlsearch
